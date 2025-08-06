@@ -331,5 +331,12 @@ module Maze = struct
     let core = parse_bool_matrix (Hashtbl.find field_map "core") in
     { dim; dims; core }
 
+  let print_path path =
+    let coord_strings = List.map (fun idx ->
+      let coords = Maze.node_coord maze idx in
+      let inside = String.concat "," (List.map string_of_int coords) in
+      "(" ^ inside ^ ")"
+    ) path in
+    print_endline (String.concat " -> " coord_strings)
 
 end
