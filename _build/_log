@@ -1,0 +1,42 @@
+### Starting build.
+# Target: /home/diput/.opam/5.1.1/bin/ocamlc.opt -config, tags: {  }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -config
+# Target: main.ml.depends, tags: { extension:ml, file:main.ml, ocaml, ocamldep, quiet }
+/home/diput/.opam/5.1.1/bin/ocamldep.opt -modules main.ml > main.ml.depends # cached
+# Target: evaluator.ml.depends, tags: { extension:ml, file:evaluator.ml, ocaml, ocamldep, quiet }
+/home/diput/.opam/5.1.1/bin/ocamldep.opt -modules evaluator.ml > evaluator.ml.depends # cached
+# Target: generator.ml.depends, tags: { extension:ml, file:generator.ml, ocaml, ocamldep, quiet }
+/home/diput/.opam/5.1.1/bin/ocamldep.opt -modules generator.ml > generator.ml.depends # cached
+# Target: datastruct.ml.depends, tags: { extension:ml, file:datastruct.ml, ocaml, ocamldep, quiet }
+/home/diput/.opam/5.1.1/bin/ocamldep.opt -modules datastruct.ml > datastruct.ml.depends # cached
+# Target: datastruct.cmo, tags: { byte, compile, extension:cmo, extension:ml, file:datastruct.cmo, file:datastruct.ml, implem, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -c -o datastruct.cmo datastruct.ml # cached
+# Target: maze.ml.depends, tags: { extension:ml, file:maze.ml, ocaml, ocamldep, quiet }
+/home/diput/.opam/5.1.1/bin/ocamldep.opt -modules maze.ml > maze.ml.depends # cached
+# Target: maze.cmo, tags: { byte, compile, extension:cmo, extension:ml, file:maze.cmo, file:maze.ml, implem, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -c -o maze.cmo maze.ml # cached
+# Target: generator.cmo, tags: { byte, compile, extension:cmo, extension:ml, file:generator.cmo, file:generator.ml, implem, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -c -o generator.cmo generator.ml # cached
+# Target: solver.ml.depends, tags: { extension:ml, file:solver.ml, ocaml, ocamldep, quiet }
+/home/diput/.opam/5.1.1/bin/ocamldep.opt -modules solver.ml > solver.ml.depends # cached
+# Target: solver.cmo, tags: { byte, compile, extension:cmo, extension:ml, file:solver.cmo, file:solver.ml, implem, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -c -o solver.cmo solver.ml # cached
+# Target: evaluator.cmo, tags: { byte, compile, extension:cmo, extension:ml, file:evaluator.cmo, file:evaluator.ml, implem, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -c -o evaluator.cmo evaluator.ml # cached
+# Target: main.cmo, tags: { byte, compile, extension:cmo, extension:ml, file:main.cmo, file:main.ml, implem, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlc.opt -c -o main.cmo main.ml # cached
+# Target: datastruct.cmx, tags: { compile, extension:cmx, extension:ml, file:datastruct.cmx, file:datastruct.ml, implem, native, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt -c -o datastruct.cmx datastruct.ml # cached
+# Target: maze.cmx, tags: { compile, extension:cmx, extension:ml, file:maze.cmx, file:maze.ml, implem, native, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt -c -o maze.cmx maze.ml # cached
+# Target: generator.cmx, tags: { compile, extension:cmx, extension:ml, file:generator.cmx, file:generator.ml, implem, native, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt -c -o generator.cmx generator.ml # cached
+# Target: solver.cmx, tags: { compile, extension:cmx, extension:ml, file:solver.cmx, file:solver.ml, implem, native, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt -c -o solver.cmx solver.ml # cached
+# Target: evaluator.cmx, tags: { compile, extension:cmx, extension:ml, file:evaluator.cmx, file:evaluator.ml, implem, native, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt -c -o evaluator.cmx evaluator.ml # cached
+# Target: main.cmx, tags: { compile, extension:cmx, extension:ml, file:main.cmx, file:main.ml, implem, native, ocaml, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt -c -o main.cmx main.ml # cached
+# Target: main.native, tags: { dont_link_with, extension:native, file:main.native, link, native, ocaml, program, quiet }
+/home/diput/.opam/5.1.1/bin/ocamlopt.opt datastruct.cmx maze.cmx generator.cmx solver.cmx evaluator.cmx main.cmx -o main.native # cached
+# Compilation successful.
