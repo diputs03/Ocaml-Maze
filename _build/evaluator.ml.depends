@@ -1,1 +1,0 @@
-evaluator.ml: AStar Array Bfs Dijkstra Generate_Astar Generate_Dfs Generate_Rand Generator KthPath List Maze Printf Solver String Sys
