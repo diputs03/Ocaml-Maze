@@ -2,6 +2,7 @@ open Maze
 open Generator
 open Solver
 open Evaluator
+open Utils
 
 let test1 () =
   let tests = [
@@ -10,7 +11,7 @@ let test1 () =
     [10; 10; 10; 10];
   ] in
 
-  Eval_sol.efficiency_test_init Generate_Rand.generate tests "Generated_Rand";
+  Utils.efficiency_test_init Generate_Rand.generate tests "Generated_Rand";
 
   let oc = open_in "Generated_Rand" in
 
@@ -54,15 +55,6 @@ let test3 () =
   let name = "A*" in
   let solver = AStar.a_star in
 
-  let print_path path =
-    let coord_strings = List.map (fun idx ->
-      let coords = Maze.node_coord maze idx in
-      let inside = String.concat "," (List.map string_of_int coords) in
-      "(" ^ inside ^ ")"
-    ) path in
-    print_endline (String.concat " -> " coord_strings)
-  in
-
   let (res_opt, t) = Eval_sol.time (fun () -> solver maze src dst) () in
   match res_opt with
   | None ->
@@ -70,7 +62,7 @@ let test3 () =
   | Some (cost, path) ->
       Printf.printf "%s:\n  Length = %d\n  Cost = %d\n  Time = %.6fs\n\n"
         name (List.length path) cost t;
-      print_path path
+      Maze.print_path path
 
 let () =
   (* test1 (); *)

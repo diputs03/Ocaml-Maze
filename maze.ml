@@ -338,5 +338,4 @@ module Maze = struct
       "(" ^ inside ^ ")"
     ) path in
     print_endline (String.concat " -> " coord_strings)
-
 end

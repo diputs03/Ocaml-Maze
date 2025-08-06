@@ -111,11 +111,6 @@ module Eval_sol = struct
     let finish = Sys.time () in
     (result, finish -. start)
 
-  (* Print a path nicely *)
-  let print_path path =
-    let s = String.concat " -> " (List.map string_of_int path) in
-    Printf.printf "[%s]\n" s
-
   let drive_one name solver maze src dst = 
     let (res_opt, t) = time (fun () -> solver maze src dst) () in
     match res_opt with
@@ -134,13 +129,6 @@ module Eval_sol = struct
     drive_one "Dijkstra"                                             Dijkstra.dijkstra    maze src dst;
     drive_one "A*"                                                   AStar.a_star         maze src dst;
     drive_one (String.concat " " [string_of_int k; "shortest path"]) (KthPath.k_shortest k) maze src dst
-
-  let efficiency_test_init generator tests filename = 
-    let oc = open_out filename in
-    List.iter(fun dims ->
-      Printf.fprintf oc "%s\n" (Maze.to_string (generator (List.length dims) dims));
-      ) tests;
-    close_out oc
 
   let efficiency_test name solver tests base = 
     Printf.printf "Stats for %s:\n" name;
