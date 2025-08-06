@@ -1,3 +1,5 @@
+open Maze
+
 let efficiency_test_init generator tests filename = 
   let oc = open_out filename in
   List.iter(fun dims ->

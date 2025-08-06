@@ -40,7 +40,7 @@ let test2 () =
     [10; 10; 10; 10];
   ] in
 
-  Eval_sol.efficiency_test_init Generate_Dfs.generate tests "Generated_Dfs"
+  efficiency_test_init Generate_Dfs.generate tests "Generated_Dfs"
 
 
 let test3 () =
@@ -62,7 +62,7 @@ let test3 () =
   | Some (cost, path) ->
       Printf.printf "%s:\n  Length = %d\n  Cost = %d\n  Time = %.6fs\n\n"
         name (List.length path) cost t;
-      Maze.print_path path
+      Maze.print_path maze path
 
 let () =
   (* test1 (); *)

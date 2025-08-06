@@ -5,7 +5,6 @@ open Generator
 module Eval_gen = struct
   (* Use Dijkstra to compute shortest path length from start to goal *)
   let path_length maze start goal =
-    let open Solver in
     let opt = Dijkstra.dijkstra maze start goal in
     match opt with
     | None -> -1
